@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#11110f" />
+  <title>BrightKit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="brightkit-logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="brightkit-logo.svg" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><img src="brightkit-logo.svg" alt="BrightKit Logo" class="logo" /><span>BrightKit</span></div>
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="today"><span>⌂</span><span>Today</span></button>
+        <button class="nav-item" data-view="life"><span>◎</span><span>Life OS</span></button>
+        <button class="nav-item" data-view="money"><span>◫</span><span>Money Map</span></button>
+        <button class="nav-item" data-view="content"><span>✦</span><span>Content</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="mini-avatar">AM</div>
+        <div><strong>Alex Morgan</strong><small>Personal space</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" aria-label="Open menu">☰</button>
+        <div>
+          <p class="eyebrow" id="dateLabel">TODAY</p>
+          <h1 id="viewTitle">Good morning, Alex.</h1>
+        </div>
+        <button class="icon-button" id="themeButton" aria-label="Toggle theme">◐</button>
+      </header>
+
+      <section id="viewContainer"></section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-item active" data-view="today"><span>⌂</span><small>Today</small></button>
+    <button class="bottom-item" data-view="life"><span>◎</span><small>Life</small></button>
+    <button class="bottom-item" data-view="money"><span>◫</span><small>Money</small></button>
+    <button class="bottom-item" data-view="content"><span>✦</span><small>Content</small></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

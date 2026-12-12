@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: brightkit
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /
+    envVars:
+      - key: BRIGHTKIT_SECRET
+        generateValue: true
+      - key: DB_DIR
+        value: /var/data
+      - key: PAYPAL_ENVIRONMENT
+        value: sandbox
+    disk:
+      name: brightkit-data
+      mountPath: /var/data
+      sizeGB: 1
