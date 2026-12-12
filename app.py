@@ -212,8 +212,8 @@ def process_paypal_payout(paypal_email,amount_cents):
         token_response=requests.post(base+'/v1/oauth2/token',auth=(client_id,secret),headers={'Accept':'application/json','Accept-Language':'en_US'},data={'grant_type':'client_credentials'},timeout=20)
         token_response.raise_for_status()
         access_token=token_response.json()['access_token']
-        batch_id='BRIGHTKIT-'+secrets.token_hex(12)
-        payload={'sender_batch_header':{'sender_batch_id':batch_id,'email_subject':'Your BrightKit payout','email_message':'Your BrightKit payout has been sent.'},'items':[{'recipient_type':'EMAIL','receiver':paypal_email,'note':'BrightKit earnings payout','sender_item_id':batch_id[:24],'amount':{'value':f'{amount_cents/100:.2f}','currency':'USD'}}]}
+        batch_id='BRIGHTHOPE-'+secrets.token_hex(12)
+        payload={'sender_batch_header':{'sender_batch_id':batch_id,'email_subject':'Your BrightHope payout','email_message':'Your BrightHope payout has been sent.'},'items':[{'recipient_type':'EMAIL','receiver':paypal_email,'note':'BrightHope earnings payout','sender_item_id':batch_id[:24],'amount':{'value':f'{amount_cents/100:.2f}','currency':'USD'}}]}
         payout_response=requests.post(base+'/v1/payments/payouts',headers={'Authorization':'Bearer '+access_token,'Content-Type':'application/json'},json=payload,timeout=20)
         payout_response.raise_for_status()
         body=payout_response.json()
